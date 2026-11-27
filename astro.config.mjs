@@ -15,6 +15,7 @@ export default defineConfig({
       projectId: PUBLIC_SANITY_PROJECT_ID || 'ysvvwiam',
       dataset: PUBLIC_SANITY_DATASET || 'production',
       useCdn: false,
+      injectTypes: true,
     }),
   ],
 })

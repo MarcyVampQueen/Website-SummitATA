@@ -1,0 +1,64 @@
+---
+import {sanityClient} from 'sanity:client'
+import {defineQuery} from 'groq'
+import SiteLayout from '../layouts/SiteLayout.astro'
+import type {SiteSettings, Testimonial} from '../lib/types'
+
+const REVIEWS_QUERY = defineQuery(`{
+  "settings": *[_id == "siteSettings"][0]{googleReviewsUrl,googleRating,googleReviewCount,googleRatingCheckedAt},
+  "reviews": *[_type == "testimonial" && featured == true] | order(sortOrder asc){quote,author,relationship,source,rating,reviewDate,sourceUrl}
+}`)
+const data = await sanityClient.fetch<{settings?: SiteSettings; reviews: Testimonial[]}>(REVIEWS_QUERY)
+const settings = data.settings ?? {}
+const reviews = data.reviews ?? []
+const googleReviews = reviews.filter((review) => review.source === 'google')
+const parentStories = reviews.filter((review) => review.source === 'parent')
+---
+
+<SiteLayout title="Testimonials | Summit ATA Martial Arts">
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow eyebrow--light">From our community</p>
+        <h1>Families find their place here</h1>
+        <p class="lead">A few words from people who have trained with Summit ATA.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        {settings.googleRating != null && (
+          <div class="review-summary">
+            <span class="review-score">{settings.googleRating.toFixed(1)}</span>
+            <span class="review-stars" aria-label={`${settings.googleRating} out of 5 stars`}>★★★★★</span>
+            <span>{settings.googleReviewCount} Google reviews</span>
+            {settings.googleRatingCheckedAt && <small>Rating checked {settings.googleRatingCheckedAt}</small>}
+          </div>
+        )}
+        <div class="review-grid">
+          {googleReviews.map((review) => (
+            <article class="review-card">
+              {review.rating && <p class="review-stars" aria-label={`${review.rating} out of 5 stars`}>{'★'.repeat(review.rating)}</p>}
+              <blockquote>{review.quote}</blockquote>
+              <footer><strong>{review.author}</strong><span>Google review</span></footer>
+            </article>
+          ))}
+        </div>
+        {settings.googleReviewsUrl && <p class="section-action"><a class="button button--primary" href={settings.googleReviewsUrl} target="_blank" rel="noreferrer">Read more on Google</a></p>}
+        {parentStories.length > 0 && (
+          <section class="parent-stories">
+            <p class="eyebrow">A longer story</p>
+            <h2>Growing together</h2>
+            <div class="review-grid">
+              {parentStories.map((review) => (
+                <article class="review-card review-card--long">
+                  <blockquote>{review.quote}</blockquote>
+                  <footer><strong>{review.author}</strong><span>{review.relationship ?? 'Summit ATA family'}</span></footer>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </section>
+  </main>
+</SiteLayout>

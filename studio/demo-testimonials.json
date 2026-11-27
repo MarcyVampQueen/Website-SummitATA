@@ -1,0 +1,55 @@
+[
+  {
+    "_type": "testimonial",
+    "quote": "Amazing school with wonderful instructors! My son has been part of this school for over 3 years.",
+    "author": "Alicia Collazzo",
+    "relationship": "Google reviewer",
+    "source": "google",
+    "rating": 5,
+    "sourceUrl": "https://www.google.com/maps/place/Summit+ATA+Martial+Arts/@36.2045046,-83.324608,17z/data=!4m8!3m7!1s0x885b97a9d3af9b19:0xd3e4630ae24f332!8m2!3d36.2045003!4d-83.3220331!9m1!1b1!16s%2Fg%2F11bbrmshc6",
+    "featured": true,
+    "sortOrder": 10
+  },
+  {
+    "_type": "testimonial",
+    "quote": "The top martial arts school in Morristown. My kids have been attending this school for 4 years.",
+    "author": "Shane Milloway",
+    "relationship": "Google reviewer",
+    "source": "google",
+    "rating": 5,
+    "sourceUrl": "https://www.google.com/maps/place/Summit+ATA+Martial+Arts/@36.2045046,-83.324608,17z/data=!4m8!3m7!1s0x885b97a9d3af9b19:0xd3e4630ae24f332!8m2!3d36.2045003!4d-83.3220331!9m1!1b1!16s%2Fg%2F11bbrmshc6",
+    "featured": true,
+    "sortOrder": 20
+  },
+  {
+    "_type": "testimonial",
+    "quote": "ATA is such a great space for kids to grow confidence and maturity. My daughter's confidence grew so much after starting classes.",
+    "author": "Stephanie Webb",
+    "relationship": "Google reviewer",
+    "source": "google",
+    "rating": 5,
+    "sourceUrl": "https://www.google.com/maps/place/Summit+ATA+Martial+Arts/@36.2045046,-83.324608,17z/data=!4m8!3m7!1s0x885b97a9d3af9b19:0xd3e4630ae24f332!8m2!3d36.2045003!4d-83.3220331!9m1!1b1!16s%2Fg%2F11bbrmshc6",
+    "featured": true,
+    "sortOrder": 30
+  },
+  {
+    "_type": "testimonial",
+    "quote": "Master Cordry is one of our son's most favorite people! She's a great leader, teacher and friend.",
+    "author": "Aimee Kuhn",
+    "relationship": "Google reviewer",
+    "source": "google",
+    "rating": 5,
+    "sourceUrl": "https://www.google.com/maps/place/Summit+ATA+Martial+Arts/@36.2045046,-83.324608,17z/data=!4m8!3m7!1s0x885b97a9d3af9b19:0xd3e4630ae24f332!8m2!3d36.2045003!4d-83.3220331!9m1!1b1!16s%2Fg%2F11bbrmshc6",
+    "featured": true,
+    "sortOrder": 40
+  },
+  {
+    "_type": "testimonial",
+    "quote": "Sasha and myself would just like to thank you and your program for all that you do. Athena has excelled in every aspect of life since starting your program. This is her first time ever having all A's. You guys are awesome!",
+    "author": "Drew Coursey",
+    "relationship": "Parent testimonial from Summit ATA's current website",
+    "source": "parent",
+    "featured": true,
+    "sortOrder": 50
+  }
+]

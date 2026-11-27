@@ -1,8 +1,143 @@
 [
-  {"_id":"siteSettings","_type":"siteSettings","schoolName":"Summit ATA Martial Arts","tagline":"Confidence, focus, and self-discipline for Morristown","phone":"Add phone number","email":"Add email address","address":"Morristown, Tennessee"},
-  {"_id":"homePage","_type":"homePage","title":"Summit ATA Martial Arts | Morristown, Tennessee","description":"Martial arts programs for children, teens, and adults in Morristown, Tennessee.","heroHeading":"Build confidence. Learn discipline.","heroText":"Explore martial arts training designed for students at every stage of their journey.","aboutHeading":"A positive path for lifelong growth","aboutText":"Summit ATA Martial Arts helps students build confidence, focus, respect, and practical self-defense skills in a supportive training environment."},
-  {"_type":"program","name":"ATA Tigers","slug":{"_type":"slug","current":"ata-tigers"},"ageRange":"Ages 4–6","summary":"Engaging martial arts training that helps young students build listening skills, coordination, confidence, and positive habits.","featured":true,"sortOrder":10},
-  {"_type":"program","name":"Karate for Kids","slug":{"_type":"slug","current":"karate-for-kids"},"ageRange":"Ages 7–12","summary":"Structured karate training for focus, respect, fitness, and confidence through goal-oriented practice.","featured":true,"sortOrder":20},
-  {"_type":"program","name":"Teens & Adults","slug":{"_type":"slug","current":"teens-and-adults"},"ageRange":"Ages 13+","summary":"Martial arts and fitness training for teens and adults at every experience level.","featured":true,"sortOrder":30},
-  {"_type":"program","name":"Gum Do","slug":{"_type":"slug","current":"gum-do"},"ageRange":"Confirm availability and age range","summary":"Traditional sword practice focused on control, discipline, coordination, and respect.","featured":true,"sortOrder":40}
+  {
+    "_id": "siteSettings",
+    "_type": "siteSettings",
+    "schoolName": "Summit ATA Martial Arts",
+    "tagline": "Confidence-building martial arts classes in Morristown",
+    "phone": "423-307-8489",
+    "address": "2161 W. Andrew Johnson Hwy., Morristown, TN 37814",
+    "trialUrl": "https://cp.mystudio.io/t/?=summitata/9032/23308//1795809572",
+    "trialLabel": "Try a class for free",
+    "googleMapsUrl": "https://www.google.com/maps/place/Summit+ATA+Martial+Arts/@36.2045046,-83.324608,17z/data=!4m8!3m7!1s0x885b97a9d3af9b19:0xd3e4630ae24f332!8m2!3d36.2045003!4d-83.3220331!9m1!1b1!16s%2Fg%2F11bbrmshc6",
+    "googleMapEmbedUrl": "https://maps.google.com/maps?q=2161%20W.%20Andrew%20Johnson%20Hwy.%2C%20Morristown%2C%20TN%2037814&z=15&output=embed",
+    "googleReviewsUrl": "https://www.google.com/maps/place/Summit+ATA+Martial+Arts/@36.2045046,-83.324608,17z/data=!4m8!3m7!1s0x885b97a9d3af9b19:0xd3e4630ae24f332!8m2!3d36.2045003!4d-83.3220331!9m1!1b1!16s%2Fg%2F11bbrmshc6",
+    "googleRating": 5,
+    "googleReviewCount": 67,
+    "googleRatingCheckedAt": "2026-11-27",
+    "socialLinks": [
+      {"_type": "object", "platform": "Facebook", "url": "https://www.facebook.com/SummitATA/"},
+      {"_type": "object", "platform": "YouTube", "url": "https://www.youtube.com/channel/UCfCBiNWEtg2_33eFqfyamQw"}
+    ],
+    "logo": {
+      "_type": "image",
+      "alt": "Summit ATA Martial Arts",
+      "asset": {"_type": "reference", "_ref": "image-1e32be104db10a9f729ae664f0c0ae7705a3d180-300x168-png"}
+    }
+  },
+  {
+    "_id": "homePage",
+    "_type": "homePage",
+    "title": "Summit ATA Martial Arts | Morristown, Tennessee",
+    "description": "Confidence-building martial arts classes for children, teens, and adults in Morristown, Tennessee.",
+    "heroHeading": "Confidence-building martial arts classes in Morristown",
+    "heroText": "Getting started is easy! Find a supportive place to build confidence, focus, fitness, and self-defense skills.",
+    "heroVideoUrl": "https://player.vimeo.com/video/240604149?background=1&autoplay=1&loop=1&muted=1&dnt=1",
+    "heroImage": {
+      "_type": "image",
+      "alt": "Summit ATA martial arts student",
+      "asset": {"_type": "reference", "_ref": "image-5b221f45a6cd17a1785f141f7f373549575f1514-1024x1024-png"}
+    },
+    "aboutHeading": "We help parents raise confident leaders",
+    "aboutText": "Summit ATA helps children and adults build confidence, leadership, and fitness through martial arts in a positive community environment."
+  },
+  {
+    "_id": "aboutPage",
+    "_type": "aboutPage",
+    "title": "A local school with a purpose",
+    "intro": "Summit ATA Martial Arts has served Morristown families since 2008, helping students develop confidence, leadership, and fitness through martial arts.",
+    "instructorName": "Melynda Cordry",
+    "instructorTitle": "Owner & Chief Instructor",
+    "instructorRank": "6th Degree Black Belt",
+    "instructorBio": "I remember feeling uncertain when I began martial arts as a child. I wasn't the most athletic or confident kid, and I wondered whether I had what it took to succeed. Beginning my martial arts journey became one of the most meaningful experiences of my life.\n\nWhen I opened Summit ATA in 2008, I made a commitment to serve and empower Morristown by teaching children and adults the confidence, leadership, and fitness skills that grow through martial arts.",
+    "instructorImage": {
+      "_type": "image",
+      "alt": "Melynda Cordry, owner and chief instructor at Summit ATA",
+      "asset": {"_type": "reference", "_ref": "image-34091028fcd156070416ebded464759977fb10ce-360x605-png"}
+    },
+    "requirementsHeading": "Certified instructors, prepared to teach",
+    "requirementsText": "Summit requires instructors to be ATA-certified before teaching. ATA describes its instructor certification as an intensive process shaped by more than five decades of curriculum research and development. Melynda brings her own experience as a 6th Degree Black Belt and owner of Summit ATA since 2008.",
+    "ataHeading": "A structured journey through Songahm Taekwondo",
+    "ataText": "The American Taekwondo Association was founded in 1969. ATA's Songahm Taekwondo curriculum gives students a progressive path from beginner training through black belt, combining martial arts technique with goals for confidence, focus, perseverance, and self-control. Its structured curriculum and life-skill focus are what make the Summit ATA experience distinctive.",
+    "ataUrl": "https://atamartialarts.com/about/full-ata-international-history/",
+    "facilityHeading": "A welcoming place to train",
+    "facilityText": "Summit's 1,900-square-foot main training area has 14-foot ceilings, safety mats, climate control, a waiting area, seating for parents and spectators, and complimentary Wi-Fi. The space also hosts workshops, parties, seminars, and other school events.",
+    "facilityImage": {
+      "_type": "image",
+      "alt": "Summit ATA students celebrating together in the training space",
+      "asset": {"_type": "reference", "_ref": "image-61185c5b6583b52e5753cadccb69a95a18c81705-960x720-jpg"}
+    }
+  },
+  {
+    "_id": "whatToExpect",
+    "_type": "whatToExpect",
+    "title": "Your first class, made easy",
+    "intro": "Choose a program, book your free introductory class, and come meet the Summit ATA team. Your instructor will help you feel comfortable and answer questions along the way.",
+    "steps": [
+      {"_type": "object", "title": "Choose a program", "body": "Browse the programs and select the class that best fits your interests. The free introductory class is a simple way to experience Summit before making a decision."},
+      {"_type": "object", "title": "Pick your date", "body": "Use the trial link to request your free class. The team will confirm the time and help you with any questions before your visit."},
+      {"_type": "object", "title": "Arrive a little early", "body": "Plan to arrive about 10 minutes before class so you can meet the instructor, get oriented, and settle in. Wear comfortable clothing unless your confirmation says otherwise."},
+      {"_type": "object", "title": "Meet your instructor", "body": "Your instructor will welcome you, talk through what you hope to learn, and explain what to expect. Ask about uniforms and any class-specific details when you arrive."},
+      {"_type": "object", "title": "Try the class", "body": "A class typically includes a warm-up, guided technique practice, and time to learn alongside other students. Your instructor will adapt the introduction to your experience level."}
+    ],
+    "closingHeading": "Ready to take the first step?",
+    "closingText": "Choose your program and book a free introductory class with Summit ATA."
+  },
+  {
+    "_id": "gwfUwCC50MoXcuzDN2axrM",
+    "_type": "program",
+    "name": "ATA Tigers",
+    "slug": {"_type": "slug", "current": "ata-tigers"},
+    "ageRange": "Ages 4–6",
+    "summary": "A fun first step that helps young children practice focus, listening, coordination, and confidence.",
+    "details": "ATA Tigers uses engaging visual cues and positive reinforcement to help young students follow directions, set goals, and celebrate progress. The curriculum introduces life skills like perseverance, self-control, respect, and a positive attitude in a supportive class setting.",
+    "benefits": ["Practice focus and listening", "Build coordination and motor skills", "Learn respect and self-control", "Develop confidence and healthy habits"],
+    "image": {"_type": "image", "alt": "Young student practicing martial arts at Summit ATA", "asset": {"_type": "reference", "_ref": "image-cc459d077b04ba1fb163af1fdd3346879fbabeeb-370x543-jpg"}},
+    "trialUrl": "https://cp.mystudio.io/t/?=summitata/9032/23308//1795809572",
+    "trialLabel": "Book a free class",
+    "featured": true,
+    "sortOrder": 10
+  },
+  {
+    "_id": "gwfUwCC50MoXcuzDN2axuJ",
+    "_type": "program",
+    "name": "Martial Arts for Kids",
+    "slug": {"_type": "slug", "current": "martial-arts-for-kids"},
+    "ageRange": "Ages 7–12",
+    "summary": "A positive, goal-focused program where kids build self-control, respect, fitness, and confidence.",
+    "details": "ATA Karate for Kids teaches martial arts alongside life skills that carry beyond class. Students work toward goals, practice perseverance and self-control, and learn to support their teammates in a welcoming environment.",
+    "benefits": ["Set and work toward goals", "Improve focus and self-control", "Build respect and teamwork", "Develop fitness and coordination"],
+    "image": {"_type": "image", "alt": "Children learning martial arts at Summit ATA", "asset": {"_type": "reference", "_ref": "image-c89175d105f5bd0ab5daaf6b580eb51cdd34d5f4-366x416-png"}},
+    "trialUrl": "https://cp.mystudio.io/t/?=summitata/9032/23308//1795809572",
+    "trialLabel": "Book a free class",
+    "featured": true,
+    "sortOrder": 20
+  },
+  {
+    "_id": "gwfUwCC50MoXcuzDN2axxG",
+    "_type": "program",
+    "name": "Adult & Teen",
+    "slug": {"_type": "slug", "current": "adult-and-teen"},
+    "ageRange": "Ages 13+",
+    "summary": "A challenging, supportive way to build fitness, learn practical self-defense, and keep growing.",
+    "details": "Summit ATA's teen and adult program combines traditional martial arts training with a modern fitness environment. As students develop, new skills and challenges keep training purposeful and engaging.",
+    "benefits": ["Build strength and endurance", "Learn practical self-defense", "Stay motivated with new challenges", "Train in a positive environment"],
+    "image": {"_type": "image", "alt": "Teen and adult martial arts students at Summit ATA", "asset": {"_type": "reference", "_ref": "image-e94efa5960c6ff4f6bb2baf62befb24729a18c6f-386x389-png"}},
+    "trialUrl": "https://cp.mystudio.io/t/?=summitata/9032/23308//1795809572",
+    "trialLabel": "Book a free class",
+    "featured": true,
+    "sortOrder": 30
+  },
+  {
+    "_id": "gwfUwCC50MoXcuzDN2ay0D",
+    "_type": "program",
+    "name": "Kummooyeh",
+    "slug": {"_type": "slug", "current": "kummooyeh"},
+    "summary": "Explore the traditional Korean art of sword and archery through focused, dynamic training.",
+    "details": "Kummooyeh training can include meditation, foundational movement, sword patterns, cutting, sparring techniques, and traditional Korean archery. Students develop control, speed, power, and accuracy through purposeful practice.",
+    "benefits": ["Learn traditional sword patterns", "Practice control and precision", "Build focus and coordination", "Explore Korean martial arts traditions"],
+    "trialUrl": "https://cp.mystudio.io/t/?=summitata/9032/63310//1795809572",
+    "trialLabel": "Book two free classes",
+    "featured": true,
+    "sortOrder": 40
+  }
 ]

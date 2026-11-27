@@ -12,6 +12,13 @@ export const homePage = defineType({
     defineField({name: 'heroHeading', type: 'string'}),
     defineField({name: 'heroText', type: 'text', rows: 4}),
     defineField({
+      name: 'heroVideoUrl',
+      title: 'Background Vimeo Embed URL',
+      type: 'url',
+      description: 'Use a Vimeo player URL configured for autoplay, loop, and muted background playback.',
+      validation: (rule) => rule.uri({scheme: ['https']}),
+    }),
+    defineField({
       name: 'heroImage',
       type: 'image',
       options: {hotspot: true},

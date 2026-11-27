@@ -1,0 +1,50 @@
+---
+import {sanityClient} from 'sanity:client'
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import {imageUrl} from '../../lib/images'
+import type {Program} from '../../lib/types'
+
+export async function getStaticPaths() {
+  const programs = await sanityClient.fetch<Program[]>(`*[_type == "program" && defined(slug.current)]{name, slug, ageRange, summary, details, benefits, image{asset,alt}, trialUrl, trialLabel}`)
+  return programs.map((program) => ({params: {slug: program.slug.current}, props: {program}}))
+}
+
+const {program} = Astro.props as {program: Program}
+const programImage = imageUrl(program.image, 1200, 900)
+const settings = await sanityClient.fetch<{trialUrl?: string; trialLabel?: string}>(`*[_id == "siteSettings"][0]{trialUrl,trialLabel}`)
+const trialUrl = program.trialUrl ?? settings?.trialUrl ?? '/programs'
+const trialLabel = program.trialLabel ?? settings?.trialLabel ?? 'Try a class for free'
+---
+
+<SiteLayout title={`${program.name} | Summit ATA Martial Arts`} description={program.summary} trialUrl={trialUrl} trialLabel={trialLabel}>
+  <main>
+    <section class="page-hero page-hero--red">
+      <div class="container">
+        <p class="eyebrow eyebrow--light">{program.ageRange ?? 'Summit ATA program'}</p>
+        <h1>{program.name}</h1>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container detail-hero">
+        <div class="detail-copy">
+          <p class="lead">{program.summary}</p>
+          {program.details && <p class="prose-copy">{program.details}</p>}
+          {program.benefits?.length ? (
+            <ul class="benefit-list">
+              {program.benefits.map((benefit) => <li>{benefit}</li>)}
+            </ul>
+          ) : null}
+          <a class="button button--primary detail-cta" href={trialUrl}>{trialLabel}</a>
+        </div>
+        {programImage ? <img class="detail-image" src={programImage} alt={program.image?.alt ?? ''} width="1200" height="900" /> : <div class="detail-image detail-image--fallback" aria-hidden="true">SUMMIT ATA</div>}
+      </div>
+    </section>
+    <section class="section section--soft">
+      <div class="container final-cta">
+        <p class="eyebrow">Your next step</p>
+        <h2>Come see what training feels like.</h2>
+        <a class="button button--red" href={trialUrl}>{trialLabel}</a>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

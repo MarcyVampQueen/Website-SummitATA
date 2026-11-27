@@ -1,0 +1,44 @@
+---
+import {imageUrl} from '../lib/images'
+
+interface Settings {
+  schoolName?: string
+  phone?: string
+  trialUrl?: string
+  trialLabel?: string
+  logo?: {asset?: {_ref: string}; alt?: string}
+}
+
+const {settings} = Astro.props as {settings: Settings}
+const logoUrl = imageUrl(settings.logo, 480)
+---
+
+<div class="utility-bar">
+  <div class="utility-inner">
+    <span>Morristown, Tennessee</span>
+    {settings.phone && <a href={`tel:${settings.phone.replace(/[^\d+]/g, '')}`}>{settings.phone}</a>}
+  </div>
+</div>
+<header class="site-header">
+  <a class="brand" href="/" aria-label={`${settings.schoolName ?? 'Summit ATA'} home`}>
+    {logoUrl ? <img src={logoUrl} alt={settings.logo?.alt ?? settings.schoolName ?? 'Summit ATA'} /> : <span>SUMMIT <b>ATA</b></span>}
+  </a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <a href="/about">About Us</a>
+    <a href="/programs">Programs</a>
+    <a href="/testimonials">Testimonials</a>
+    <a href="/what-to-expect">What to Expect</a>
+  </nav>
+  <a class="button button--primary header-cta" href={settings.trialUrl ?? '/programs'}>
+    {settings.trialLabel ?? 'Try a class for free'}
+  </a>
+  <details class="mobile-nav">
+    <summary aria-label="Open navigation menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="Mobile navigation">
+      <a href="/about">About Us</a>
+      <a href="/programs">Programs</a>
+      <a href="/testimonials">Testimonials</a>
+      <a href="/what-to-expect">What to Expect</a>
+    </nav>
+  </details>
+</header>

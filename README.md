@@ -39,29 +39,6 @@ Keep any required build-time Sanity read token in Cloudflare Pages environment v
 
 Cloudflare Pages is the preferred host for its simple Git integration, CMS Deploy Hooks, and free static hosting limits suitable for this site. Current documented Free limits include 500 builds/month, 20,000 files per site, and 25 MiB per file; verify current limits before launch. The site has no request-time server compute. Use Terraform for DNS and other Cloudflare infrastructure where provider coverage is suitable, and keep infrastructure changes separate from routine content publishing. GitHub Actions can run code checks before changes merge.
 
-## Local Setup
-
-Install Node.js and npm first. Node.js 26 is the planned local runtime. Confirm the installation in a new terminal:
-
-```sh
-node --version
-npm --version
-```
-
-Once Node.js is available, scaffold Astro in this repository. Select the current directory and the minimal starter when prompted, and keep the existing README:
-
-```sh
-npm create astro@latest
-```
-
-Choose the minimal starter and install dependencies when prompted. Then start the local development server using the script created in `package.json`:
-
-```sh
-npm run dev
-```
-
-After scaffolding, record the generated scripts and install the Sanity/Astro integration needed to define and fetch the site's content. Do not add a CMS token to the Astro client bundle.
-
 ## Content Editing
 
 The intended editing boundary is all public text and images: site-wide contact details and social links, page copy, program descriptions and age ranges, calls to action and offers, testimonials, and image assets with alt text. Layout, page structure, styling, and navigation remain code changes. A content publish updates the live site after Cloudflare completes its rebuild; draft/live preview is not required for the first release.

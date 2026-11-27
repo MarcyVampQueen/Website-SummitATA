@@ -1,0 +1,39 @@
+---
+interface Settings {
+  schoolName?: string
+  phone?: string
+  address?: string
+  trialUrl?: string
+  trialLabel?: string
+  googleMapsUrl?: string
+  socialLinks?: Array<{platform: string; url: string}>
+}
+
+const {settings} = Astro.props as {settings: Settings}
+---
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div>
+      <p class="eyebrow">Summit ATA Martial Arts</p>
+      <h2>Start your journey.</h2>
+      <a class="button button--red" href={settings.trialUrl ?? '/programs'}>
+        {settings.trialLabel ?? 'Try a class for free'}
+      </a>
+    </div>
+    <address>
+      {settings.address && <a href={settings.googleMapsUrl ?? 'https://maps.google.com/?q=Summit+ATA+Martial+Arts+Morristown+TN'}>{settings.address}</a>}
+      {settings.phone && <a href={`tel:${settings.phone.replace(/[^\d+]/g, '')}`}>{settings.phone}</a>}
+      <a href="/about#contact">Get directions</a>
+    </address>
+    {settings.socialLinks?.length ? (
+      <nav class="footer-social" aria-label="Social media">
+        {settings.socialLinks.map((link) => <a href={link.url} target="_blank" rel="noreferrer">{link.platform}</a>)}
+      </nav>
+    ) : null}
+  </div>
+  <div class="footer-bottom">
+    <span>© {new Date().getFullYear()} {settings.schoolName ?? 'Summit ATA Martial Arts'}</span>
+    <a href="https://summitata.com/privacy-policy" target="_blank" rel="noreferrer">Privacy</a>
+  </div>
+</footer>

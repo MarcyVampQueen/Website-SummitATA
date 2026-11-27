@@ -1,0 +1,43 @@
+---
+import {sanityClient} from 'sanity:client'
+import {defineQuery} from 'groq'
+import SiteHeader from '../components/SiteHeader.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import '../styles/global.css'
+
+interface Props {
+  title: string
+  description?: string
+  trialUrl?: string
+  trialLabel?: string
+}
+
+const {title, description = 'Martial arts training for children, teens, and adults in Morristown, Tennessee.', trialUrl, trialLabel} = Astro.props
+const SETTINGS_QUERY = defineQuery(`*[_id == "siteSettings"][0]{schoolName, phone, address, trialUrl, trialLabel, googleMapsUrl, googleMapEmbedUrl, googleReviewsUrl, googleRating, googleReviewCount, googleRatingCheckedAt, socialLinks, logo{asset,alt}}`)
+const settings = await sanityClient.fetch(SETTINGS_QUERY)
+const pageSettings = {
+  ...(settings ?? {}),
+  trialUrl: trialUrl ?? settings?.trialUrl,
+  trialLabel: trialLabel ?? settings?.trialLabel,
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <SiteHeader settings={pageSettings} />
+    <slot />
+    <SiteFooter settings={pageSettings} />
+  </body>
+</html>

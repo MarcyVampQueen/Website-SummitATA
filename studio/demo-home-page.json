@@ -1,0 +1,19 @@
+{
+  "_id": "homePage",
+  "_type": "homePage",
+  "title": "Summit ATA Martial Arts | Morristown, Tennessee",
+  "description": "Confidence-building martial arts classes for children, teens, and adults in Morristown, Tennessee.",
+  "heroHeading": "Confidence-building martial arts classes in Morristown",
+  "heroText": "Getting started is easy! Find a supportive place to build confidence, focus, fitness, and self-defense skills.",
+  "heroVideoUrl": "https://player.vimeo.com/video/240604149?background=1&autoplay=1&loop=1&muted=1&dnt=1",
+  "heroImage": {
+    "_type": "image",
+    "alt": "ATA Tigers student practicing martial arts at Summit ATA",
+    "asset": {
+      "_type": "reference",
+      "_ref": "image-cc459d077b04ba1fb163af1fdd3346879fbabeeb-370x543-jpg"
+    }
+  },
+  "aboutHeading": "We help parents raise confident leaders",
+  "aboutText": "Summit ATA helps children and adults build confidence, leadership, and fitness through martial arts in a positive community environment."
+}

@@ -1,0 +1,80 @@
+---
+import {sanityClient} from 'sanity:client'
+import {defineQuery} from 'groq'
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import {imageUrl} from '../../lib/images'
+import type {AboutPageContent, SiteSettings} from '../../lib/types'
+
+const ABOUT_QUERY = defineQuery(`{
+  "about": *[_id == "aboutPage"][0]{title, intro, instructorName, instructorTitle, instructorRank, instructorBio, instructorImage{asset,alt}, requirementsHeading, requirementsText, ataHeading, ataText, ataUrl, facilityHeading, facilityText, facilityImage{asset,alt}},
+  "settings": *[_id == "siteSettings"][0]{phone, address, googleMapsUrl, googleMapEmbedUrl}
+}`)
+const content = await sanityClient.fetch<{about?: AboutPageContent; settings?: SiteSettings}>(ABOUT_QUERY)
+const about = content.about ?? {}
+const settings = content.settings ?? {}
+const instructorImage = imageUrl(about.instructorImage, 800, 1000)
+const facilityImage = imageUrl(about.facilityImage, 1200, 900)
+---
+
+<SiteLayout title="About Summit ATA | Morristown, Tennessee" description={about.intro}>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow eyebrow--light">Our school</p>
+        <h1>{about.title ?? 'About Summit ATA'}</h1>
+        <p class="lead">{about.intro}</p>
+      </div>
+    </section>
+    <div class="container split-layout section">
+      <nav class="section-nav" aria-label="About this school">
+        <a href="#melynda">Melynda</a>
+        <a href="#instructors">Instructor standards</a>
+        <a href="#ata">About ATA</a>
+        <a href="#facility">Our facility</a>
+        <a href="#contact">Contact & directions</a>
+      </nav>
+      <div class="about-content">
+        <section class="prose-section" id="melynda">
+          <div class="instructor-block">
+            {instructorImage && <img class="instructor-photo" src={instructorImage} alt={about.instructorImage?.alt ?? about.instructorName ?? 'Summit ATA instructor'} width="800" height="1000" />}
+            <div>
+              <p class="eyebrow">Meet your instructor</p>
+              <h2>{about.instructorName}</h2>
+              <p class="instructor-title">{about.instructorTitle} {about.instructorRank && `· ${about.instructorRank}`}</p>
+              <p class="prose-copy">{about.instructorBio}</p>
+            </div>
+          </div>
+        </section>
+        <section class="prose-section" id="instructors">
+          <p class="eyebrow">Prepared to teach</p>
+          <h2>{about.requirementsHeading}</h2>
+          <p class="prose-copy">{about.requirementsText}</p>
+        </section>
+        <section class="prose-section" id="ata">
+          <p class="eyebrow">Songahm Taekwondo</p>
+          <h2>{about.ataHeading}</h2>
+          <p class="prose-copy">{about.ataText}</p>
+          {about.ataUrl && <a class="text-link" href={about.ataUrl} target="_blank" rel="noreferrer">Explore ATA International <span aria-hidden="true">→</span></a>}
+        </section>
+        <section class="prose-section" id="facility">
+          <p class="eyebrow">A place to train</p>
+          <h2>{about.facilityHeading}</h2>
+          <div class="facility-block">
+            {facilityImage && <img class="facility-photo" src={facilityImage} alt={about.facilityImage?.alt ?? 'Students training at Summit ATA'} width="1200" height="900" loading="lazy" />}
+            <p class="prose-copy">{about.facilityText}</p>
+          </div>
+        </section>
+        <section class="prose-section" id="contact">
+          <p class="eyebrow">Visit Summit ATA</p>
+          <h2>Contact & directions</h2>
+          <div class="contact-details">
+            {settings.address && <p><strong>Address</strong><br />{settings.address}</p>}
+            {settings.phone && <p><strong>Phone</strong><br /><a href={`tel:${settings.phone.replace(/[^\d+]/g, '')}`}>{settings.phone}</a></p>}
+            {settings.googleMapsUrl && <a class="button button--primary" href={settings.googleMapsUrl} target="_blank" rel="noreferrer">Open directions</a>}
+          </div>
+          {settings.googleMapEmbedUrl && <iframe class="map-frame" src={settings.googleMapEmbedUrl} title="Map to Summit ATA Martial Arts" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>}
+        </section>
+      </div>
+    </div>
+  </main>
+</SiteLayout>

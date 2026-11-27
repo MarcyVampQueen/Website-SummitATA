@@ -1,0 +1,29 @@
+---
+import {sanityClient} from 'sanity:client'
+import {defineQuery} from 'groq'
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import ProgramCard from '../../components/ProgramCard.astro'
+import type {Program} from '../../lib/types'
+
+const PROGRAMS_QUERY = defineQuery(`*[_type == "program"] | order(sortOrder asc){name, slug, ageRange, summary, image{asset,alt}}`)
+const programs = await sanityClient.fetch<Program[]>(PROGRAMS_QUERY)
+---
+
+<SiteLayout title="Programs | Summit ATA Martial Arts">
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow eyebrow--light">Find your starting point</p>
+        <h1>Programs for every stage</h1>
+        <p class="lead">Explore martial arts and movement programs for children, teens, and adults. Get in touch to find the right fit.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="program-grid">
+          {programs.map((program) => <ProgramCard program={program} />)}
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

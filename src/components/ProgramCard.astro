@@ -1,0 +1,27 @@
+---
+import {imageUrl} from '../lib/images'
+
+interface Program {
+  name: string
+  slug?: {current?: string}
+  ageRange?: string
+  summary?: string
+  image?: {asset?: {_ref: string}; alt?: string}
+}
+
+const {program} = Astro.props as {program: Program}
+const href = program.slug?.current ? `/programs/${program.slug.current}` : '/programs'
+const src = imageUrl(program.image, 760, 520)
+---
+
+<article class="program-card">
+  <a class="program-card__image" href={href} aria-label={`Learn about ${program.name}`}>
+    {src ? <img src={src} alt={program.image?.alt ?? ''} loading="lazy" width="760" height="520" /> : <span class="program-card__fallback">Summit ATA</span>}
+  </a>
+  <div class="program-card__content">
+    {program.ageRange && <p class="eyebrow">{program.ageRange}</p>}
+    <h3><a href={href}>{program.name}</a></h3>
+    {program.summary && <p>{program.summary}</p>}
+    <a class="text-link" href={href}>Explore program <span aria-hidden="true">→</span></a>
+  </div>
+</article>

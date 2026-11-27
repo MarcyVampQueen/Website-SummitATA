@@ -1,0 +1,38 @@
+---
+import {sanityClient} from 'sanity:client'
+import {defineQuery} from 'groq'
+import SiteLayout from '../layouts/SiteLayout.astro'
+import type {WhatToExpectContent} from '../lib/types'
+
+const EXPECT_QUERY = defineQuery(`*[_id == "whatToExpect"][0]{title,intro,steps[]{_key,title,body},closingHeading,closingText}`)
+const page = await sanityClient.fetch<WhatToExpectContent>(EXPECT_QUERY)
+---
+
+<SiteLayout title="What to Expect | Summit ATA Martial Arts" description={page?.intro}>
+  <main>
+    <section class="page-hero page-hero--red">
+      <div class="container">
+        <p class="eyebrow eyebrow--light">Your first visit</p>
+        <h1>{page?.title ?? 'Your first class, made easy'}</h1>
+        <p class="lead">{page?.intro}</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="expect-steps">
+          {page?.steps?.map((step) => (
+            <article class="expect-step">
+              <h2>{step.title}</h2>
+              <p>{step.body}</p>
+            </article>
+          ))}
+        </div>
+        <div class="final-cta">
+          <h2>{page?.closingHeading}</h2>
+          <p class="lead">{page?.closingText}</p>
+          <a class="button button--primary" href="/programs">Choose a program</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

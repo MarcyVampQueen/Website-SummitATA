@@ -1,0 +1,28 @@
+[
+  {
+    "_type": "program",
+    "name": "Athlete Development",
+    "slug": {"_type": "slug", "current": "athlete-development"},
+    "summary": "Build the strength, endurance, and overall fitness that support your martial arts training.",
+    "details": "Focused conditioning helps students develop the physical foundation to move with more strength, stamina, and control in their martial arts practice.",
+    "benefits": ["Build strength and endurance", "Support martial arts performance", "Develop general fitness", "Set personal training goals"],
+    "image": {"_type": "image", "alt": "Fitness and conditioning training at Summit ATA", "asset": {"_type": "reference", "_ref": "image-f809be0026ad9211324dd41e03c6856e008e06df-386x348-png"}},
+    "trialUrl": "https://cp.mystudio.io/t/?=summitata/9032/23308//1795809572",
+    "trialLabel": "Book a free class",
+    "featured": true,
+    "sortOrder": 50
+  },
+  {
+    "_type": "program",
+    "name": "Spectrum Ingenuity",
+    "slug": {"_type": "slug", "current": "spectrum-ingenuity"},
+    "summary": "A small-group martial arts class designed to build attention, awareness, listening, and determination.",
+    "details": "Spectrum Ingenuity explores how martial arts practice can support situational awareness, attention to detail, listening skills, grit, and determination. The program offers a focused, supportive setting for students and families.",
+    "benefits": ["Practice listening and attention", "Build situational awareness", "Develop persistence and determination", "Learn in a small-group setting"],
+    "image": {"_type": "image", "alt": "Summit ATA students celebrating together in the training space", "asset": {"_type": "reference", "_ref": "image-61185c5b6583b52e5753cadccb69a95a18c81705-960x720-jpg"}},
+    "trialUrl": "https://cp.mystudio.io/t/?=summitata/9032/23308//1795809572",
+    "trialLabel": "Ask about a first class",
+    "featured": true,
+    "sortOrder": 60
+  }
+]
