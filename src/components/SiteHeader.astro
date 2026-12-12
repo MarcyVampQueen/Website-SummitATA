@@ -1,5 +1,6 @@
 ---
 import {imageUrl} from '../lib/images'
+import {stegaClean} from '@sanity/client/stega'
 
 interface Settings {
   schoolName?: string
@@ -16,7 +17,7 @@ const logoUrl = imageUrl(settings.logo, 480)
 <div class="utility-bar">
   <div class="utility-inner">
     <span>Morristown, Tennessee</span>
-    {settings.phone && <a href={`tel:${settings.phone.replace(/[^\d+]/g, '')}`}>{settings.phone}</a>}
+    {settings.phone && <a href={`tel:${stegaClean(settings.phone).replace(/[^\d+]/g, '')}`}>{settings.phone}</a>}
   </div>
 </div>
 <header class="site-header">

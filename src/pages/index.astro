@@ -1,5 +1,5 @@
 ---
-import {sanityClient} from 'sanity:client'
+import {fetchContent} from '../lib/sanity-preview'
 import {defineQuery} from 'groq'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import ProgramCard from '../components/ProgramCard.astro'
@@ -14,7 +14,7 @@ const HOME_QUERY = defineQuery(`{
 }`)
 
 type HomeContent = {settings?: SiteSettings; home?: HomePageContent; programs: Program[]; review?: Testimonial}
-const content = await sanityClient.fetch<HomeContent>(HOME_QUERY)
+const content = await fetchContent<HomeContent>(HOME_QUERY, Astro.locals.draftMode)
 const settings = content.settings ?? {}
 const home = content.home ?? {}
 const programs = content.programs ?? []

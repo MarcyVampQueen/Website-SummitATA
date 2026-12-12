@@ -1,5 +1,6 @@
 ---
-import {sanityClient} from 'sanity:client'
+import {fetchContent} from '../../lib/sanity-preview'
+import {stegaClean} from '@sanity/client/stega'
 import {defineQuery} from 'groq'
 import SiteLayout from '../../layouts/SiteLayout.astro'
 import {imageUrl} from '../../lib/images'
@@ -9,7 +10,7 @@ const ABOUT_QUERY = defineQuery(`{
   "about": *[_id == "aboutPage"][0]{title, intro, instructorName, instructorTitle, instructorRank, instructorBio, instructorImage{asset,alt}, requirementsHeading, requirementsText, ataHeading, ataText, ataUrl, facilityHeading, facilityText, facilityImage{asset,alt}},
   "settings": *[_id == "siteSettings"][0]{phone, address, googleMapsUrl, googleMapEmbedUrl}
 }`)
-const content = await sanityClient.fetch<{about?: AboutPageContent; settings?: SiteSettings}>(ABOUT_QUERY)
+const content = await fetchContent<{about?: AboutPageContent; settings?: SiteSettings}>(ABOUT_QUERY, Astro.locals.draftMode)
 const about = content.about ?? {}
 const settings = content.settings ?? {}
 const instructorImage = imageUrl(about.instructorImage, 800, 1000)
@@ -69,7 +70,7 @@ const facilityImage = imageUrl(about.facilityImage, 1200, 900)
           <h2>Contact & directions</h2>
           <div class="contact-details">
             {settings.address && <p><strong>Address</strong><br />{settings.address}</p>}
-            {settings.phone && <p><strong>Phone</strong><br /><a href={`tel:${settings.phone.replace(/[^\d+]/g, '')}`}>{settings.phone}</a></p>}
+            {settings.phone && <p><strong>Phone</strong><br /><a href={`tel:${stegaClean(settings.phone).replace(/[^\d+]/g, '')}`}>{settings.phone}</a></p>}
             {settings.googleMapsUrl && <a class="button button--primary" href={settings.googleMapsUrl} target="_blank" rel="noreferrer">Open directions</a>}
           </div>
           {settings.googleMapEmbedUrl && <iframe class="map-frame" src={settings.googleMapEmbedUrl} title="Map to Summit ATA Martial Arts" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>}

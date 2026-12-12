@@ -1,5 +1,6 @@
 ---
-import {sanityClient} from 'sanity:client'
+import {fetchContent} from '../lib/sanity-preview'
+import {stegaClean} from '@sanity/client/stega'
 import {defineQuery} from 'groq'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import type {SiteSettings, Testimonial} from '../lib/types'
@@ -8,11 +9,11 @@ const REVIEWS_QUERY = defineQuery(`{
   "settings": *[_id == "siteSettings"][0]{googleReviewsUrl,googleRating,googleReviewCount,googleRatingCheckedAt},
   "reviews": *[_type == "testimonial" && featured == true] | order(sortOrder asc){quote,author,relationship,source,rating,reviewDate,sourceUrl}
 }`)
-const data = await sanityClient.fetch<{settings?: SiteSettings; reviews: Testimonial[]}>(REVIEWS_QUERY)
+const data = await fetchContent<{settings?: SiteSettings; reviews: Testimonial[]}>(REVIEWS_QUERY, Astro.locals.draftMode)
 const settings = data.settings ?? {}
 const reviews = data.reviews ?? []
-const googleReviews = reviews.filter((review) => review.source === 'google')
-const parentStories = reviews.filter((review) => review.source === 'parent')
+const googleReviews = reviews.filter((review) => stegaClean(review.source) === 'google')
+const parentStories = reviews.filter((review) => stegaClean(review.source) === 'parent')
 ---
 
 <SiteLayout title="Testimonials | Summit ATA Martial Arts">

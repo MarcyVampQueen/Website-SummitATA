@@ -1,4 +1,5 @@
 ---
+import {stegaClean} from '@sanity/client/stega'
 interface Settings {
   schoolName?: string
   phone?: string
@@ -23,7 +24,7 @@ const {settings} = Astro.props as {settings: Settings}
     </div>
     <address>
       {settings.address && <a href={settings.googleMapsUrl ?? 'https://maps.google.com/?q=Summit+ATA+Martial+Arts+Morristown+TN'}>{settings.address}</a>}
-      {settings.phone && <a href={`tel:${settings.phone.replace(/[^\d+]/g, '')}`}>{settings.phone}</a>}
+      {settings.phone && <a href={`tel:${stegaClean(settings.phone).replace(/[^\d+]/g, '')}`}>{settings.phone}</a>}
       <a href="/about#contact">Get directions</a>
     </address>
     {settings.socialLinks?.length ? (

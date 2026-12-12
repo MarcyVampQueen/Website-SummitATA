@@ -1,5 +1,6 @@
 ---
 import {sanityClient} from 'sanity:client'
+import {fetchContent} from '../../lib/sanity-preview'
 import SiteLayout from '../../layouts/SiteLayout.astro'
 import {imageUrl} from '../../lib/images'
 import type {Program} from '../../lib/types'
@@ -9,9 +10,14 @@ export async function getStaticPaths() {
   return programs.map((program) => ({params: {slug: program.slug.current}, props: {program}}))
 }
 
-const {program} = Astro.props as {program: Program}
+const program = (Astro.props as {program?: Program}).program ?? await fetchContent<Program | null>(
+  `*[_type == "program" && slug.current == $slug][0]{name, slug, ageRange, summary, details, benefits, image{asset,alt}, trialUrl, trialLabel}`,
+  Astro.locals.draftMode,
+  {slug: Astro.params.slug},
+)
+if (!program) return new Response('Not found', {status: 404})
 const programImage = imageUrl(program.image, 1200, 900)
-const settings = await sanityClient.fetch<{trialUrl?: string; trialLabel?: string}>(`*[_id == "siteSettings"][0]{trialUrl,trialLabel}`)
+const settings = await fetchContent<{trialUrl?: string; trialLabel?: string}>(`*[_id == "siteSettings"][0]{trialUrl,trialLabel}`, Astro.locals.draftMode)
 const trialUrl = program.trialUrl ?? settings?.trialUrl ?? '/programs'
 const trialLabel = program.trialLabel ?? settings?.trialLabel ?? 'Try a class for free'
 ---

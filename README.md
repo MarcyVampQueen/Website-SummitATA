@@ -41,7 +41,23 @@ Cloudflare Pages is the preferred host for its simple Git integration, CMS Deplo
 
 ## Content Editing
 
-The intended editing boundary is all public text and images: site-wide contact details and social links, page copy, program descriptions and age ranges, calls to action and offers, testimonials, and image assets with alt text. Layout, page structure, styling, and navigation remain code changes. A content publish updates the live site after Cloudflare completes its rebuild; draft/live preview is not required for the first release.
+The intended editing boundary is all public text and images: site-wide contact details and social links, page copy, program descriptions and age ranges, calls to action and offers, testimonials, and image assets with alt text. Layout, page structure, styling, and navigation remain code changes. A content publish updates the live site after Cloudflare completes its rebuild.
+
+### Draft preview
+
+The Studio's Presentation tool can show drafts from the production dataset in a named, server-rendered Cloudflare Preview under the existing Worker. The public site remains a static build and reads only published content. Draft edits do not trigger a public deployment. The preview uses a signed, eight-hour, HTTP-only session cookie and a server-only Sanity Viewer token. Preview responses are not cached and request that search engines do not index them.
+
+To configure the preview:
+
+1. Create a Sanity API token with Viewer permissions; never commit it or share it in chat. For local development, copy `.dev.vars.example` to `.dev.vars` and put the token there. This file is ignored by Git.
+2. Set `PUBLIC_SANITY_STUDIO_URL` in the root `.env` to the Studio URL (the default is `http://localhost:3333`). Set `SANITY_STUDIO_PREVIEW_URL` in `studio/.env` to the preview frontend URL (default `http://localhost:4321`). These are public URLs, not secrets.
+3. Add the preview frontend origin to the Sanity project's CORS settings with credentials enabled. Use `http://localhost:4321` for local testing and add the deployed preview origin separately.
+4. Start the frontend with `SANITY_PREVIEW_BUILD=true npm run astro -- dev --background` and the Studio with `npm run dev` from `studio/`. Open the Presentation tool. Use `npm run astro -- dev stop` to stop the frontend.
+5. To deploy the named Preview, ensure `.dev.vars` contains only the preview token, then run `PUBLIC_SANITY_STUDIO_URL=https://summitata.sanity.studio SANITY_PREVIEW_BUILD=true npx cf previews deploy --preview-name sanity-content --secrets-file .dev.vars`. This builds the SSR version and uploads the file's contents as Preview secrets; it does not deploy to production. Set `SANITY_STUDIO_PREVIEW_URL` to the Preview URL when building or deploying Studio. Rebuild and redeploy each after changing its URL.
+
+The named Preview has a stable URL but needs its own deployment workflow for future code changes; the public site's build hook does not update it. Cloudflare may remove the least recently deployed Preview if the account reaches its per-Worker Preview limit. A visitor without a valid preview session sees only published content. Preview URLs and sessions should still be treated as sensitive, and draft access requires the Sanity token and a valid Studio-generated preview URL. The current integration previews drafts; it does not switch between Content Releases.
+
+If Cloudflare Access is enabled for the Worker's Previews, editors must be allowed by its policy and sign in to the preview URL in a separate tab before using Presentation. Browsers that block cross-site cookies may need a site-specific tracking-protection exception for the Studio; without one, the Access login page may fail to load in the embedded preview.
 
 ## Deployment Checklist
 

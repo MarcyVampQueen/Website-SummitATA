@@ -1,11 +1,11 @@
 ---
-import {sanityClient} from 'sanity:client'
+import {fetchContent} from '../lib/sanity-preview'
 import {defineQuery} from 'groq'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import type {WhatToExpectContent} from '../lib/types'
 
 const EXPECT_QUERY = defineQuery(`*[_id == "whatToExpect"][0]{title,intro,steps[]{_key,title,body},closingHeading,closingText}`)
-const page = await sanityClient.fetch<WhatToExpectContent>(EXPECT_QUERY)
+const page = await fetchContent<WhatToExpectContent>(EXPECT_QUERY, Astro.locals.draftMode)
 ---
 
 <SiteLayout title="What to Expect | Summit ATA Martial Arts" description={page?.intro}>
