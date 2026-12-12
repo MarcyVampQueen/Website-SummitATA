@@ -1,3 +1,10 @@
+## Design
+
+When making design decisions, consider the following:
+- Cost as low as possible, always preferring $0 when possible
+- User experience for the customer
+- Maintainability for the developer who owns it
+
 ## Development
 
 When starting the dev server, use background mode:
@@ -7,6 +14,7 @@ astro dev --background
 ```
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+
 
 ## Documentation
 
